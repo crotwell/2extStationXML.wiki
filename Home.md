@@ -12,6 +12,9 @@ to match sensors and loggers in stationXML with NRL do:
 `python checkNRL.py <stationxmlFile>`
 
 to convert stationXML to extendedStationXML (which doesn't actually work yet) do:
-`python sta2extsta.py <stationxmlFile>`
-output will be in <stationxmlFile>.extstaxml, and yes I know this is a horrible name... :(
+`python sta2extsta.py -s <stationxmlFile> -o outputfile --nrl nrldir --delcurrent`
+
+`--delcurrent` removes channels that are operating now.
+
+`--nrl nrldir` checks responses for matches with the NRL
 
