@@ -11,6 +11,14 @@ read. This way only RESP files that match the sample rate of the channel need be
 to match sensors and loggers in stationXML with NRL do:
 `python checkNRL.py <stationxmlFile>`
 
+to find unique responses do:
+`python uniqResponses.py <stationxmlFile>`
+output will be list of channels where all channels on a line are more or less identical.
+
+to compare responses from two channels to see what caused them to not be the same do:
+`python compare2chans.py <stationxmlFile> <chanA> <chanB>` 
+where chanA is of the form output by uniqResponses like CO.BIRD.00.HHE_2012-09-20T14:00:00
+
 to convert stationXML to extendedStationXML (which doesn't actually work yet) do:
 `python sta2extsta.py -s <stationxmlFile> -o outputfile --nrl nrldir --delcurrent`
 
