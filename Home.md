@@ -1,3 +1,4 @@
+This is a collection of python scripts for working with responses in stationXml and extendedStationXml.
 
 Need sisxmlparser2_0.py in same directory, available here:
 [http://maui.gps.caltech.edu/SIStrac/wiki/SIS/Code](http://maui.gps.caltech.edu/SIStrac/wiki/SIS/Code)
