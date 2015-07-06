@@ -23,26 +23,20 @@ where chanA is of the form output by uniqResponses like CO.BIRD.00.HHE_2012-09-2
 ## And now the main thing... #
 to convert stationXML to extendedStationXML, replacing NRL responses with url-subResponse and all other responses by named responses using ResponseDictLink and deleting currently active epochs do:
 
-`python sta2extsta.py -h
-
-usage: sta2extsta.py [-h] -s STATIONXML [--nrl NRL] [--namespace NAMESPACE]
-                     [--operator OPERATOR] [--delcurrent] [-o [OUTFILE]]
-
-Convert StationXML to ExtendedStationXML.
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -s STATIONXML, --stationxml STATIONXML
-                        input FDSN StationXML file, often retrieved from
-                        http://service.iris.edu/fdsnws/station/1/
-  --nrl NRL             replace matching responses with links to NRL
-  --namespace NAMESPACE
-                        SIS namespace to use for named responses, see http
-                        ://anss-sis.scsn.org/sis/master/namespace/
-  --operator OPERATOR   SIS operator to use for stations, see http://anss-
-                        sis.scsn.org/sis/master/org/
-  --delcurrent          remove channels that are currently operating. Only do
-                        this if you want to go back and manually via the web
-                        interface add hardware for current epochs.
-  -o [OUTFILE], --outfile [OUTFILE]
-`
+    python sta2extsta.py -h
+    
+    usage: sta2extsta.py [-h] -s STATIONXML [--nrl NRL] [--namespace NAMESPACE]
+                         [--operator OPERATOR] [--delcurrent] [-o [OUTFILE]]
+    
+    Convert StationXML to ExtendedStationXML.
+    
+    optional arguments:
+      -h, --help            show this help message and exit
+      -s STATIONXML, --stationxml STATIONXML
+                            input FDSN StationXML file, often retrieved from http://service.iris.edu/fdsnws/station/1/
+      --nrl NRL             replace matching responses with links to NRL
+      --namespace NAMESPACE
+                            SIS namespace to use for named responses, see http://anss-sis.scsn.org/sis/master/namespace/
+      --operator OPERATOR   SIS operator to use for stations, see http://anss-sis.scsn.org/sis/master/org/
+      --delcurrent          remove channels that are currently operating. Only do this if you want to go back and manually via the web interface add hardware for current epochs.
+      -o [OUTFILE], --outfile [OUTFILE]
