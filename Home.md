@@ -9,10 +9,10 @@ Also need the NRL checked out in same directory and named nrl with:
 To speed the search for loggers up, a file with the final sample rate of each logger RESP file is
 read. This way only RESP files that match the sample rate of the channel need be checked. To generate `python checkNRL.py --samprate > logger_samp_rate.sort`.
 
-to match sensors and loggers in stationXML with NRL do:
+to match sensors and loggers in stationXML with NRL (mainly for my own testing) do:
 `python checkNRL.py <stationxmlFile>`
 
-to find unique responses do:
+to find unique responses (mainly for my own testing) do:
 `python uniqResponses.py <stationxmlFile>`
 output will be list of channels where all channels on a line are more or less identical.
 
@@ -20,10 +20,29 @@ to compare responses from two channels to see what caused them to not be the sam
 `python compare2chans.py <stationxmlFile> <chanA> <chanB>` 
 where chanA is of the form output by uniqResponses like CO.BIRD.00.HHE_2012-09-20T14:00:00
 
-to convert stationXML to extendedStationXML (which doesn't actually work yet) do:
-`python sta2extsta.py -s <stationxmlFile> -o outputfile --nrl nrldir --delcurrent`
+## And now the main thing... #
+to convert stationXML to extendedStationXML, replacing NRL responses with url-subResponse and all other responses by named responses using ResponseDictLink and deleting currently active epochs do:
 
-`--delcurrent` removes channels that are operating now.
+`python sta2extsta.py -h
 
-`--nrl nrldir` checks responses for matches with the NRL
+usage: sta2extsta.py [-h] -s STATIONXML [--nrl NRL] [--namespace NAMESPACE]
+                     [--operator OPERATOR] [--delcurrent] [-o [OUTFILE]]
 
+Convert StationXML to ExtendedStationXML.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -s STATIONXML, --stationxml STATIONXML
+                        input FDSN StationXML file, often retrieved from
+                        http://service.iris.edu/fdsnws/station/1/
+  --nrl NRL             replace matching responses with links to NRL
+  --namespace NAMESPACE
+                        SIS namespace to use for named responses, see http
+                        ://anss-sis.scsn.org/sis/master/namespace/
+  --operator OPERATOR   SIS operator to use for stations, see http://anss-
+                        sis.scsn.org/sis/master/org/
+  --delcurrent          remove channels that are currently operating. Only do
+                        this if you want to go back and manually via the web
+                        interface add hardware for current epochs.
+  -o [OUTFILE], --outfile [OUTFILE]
+`
