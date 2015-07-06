@@ -40,3 +40,7 @@ to convert stationXML to extendedStationXML, replacing NRL responses with url-su
       --operator OPERATOR   SIS operator to use for stations, see http://anss-sis.scsn.org/sis/master/org/
       --delcurrent          remove channels that are currently operating. Only do this if you want to go back and manually via the web interface add hardware for current epochs.
       -o [OUTFILE], --outfile [OUTFILE]
+
+### Speed #
+
+The slowest part of this process is parsing all of the NRL RESP files to check to see if they match, and in particular the datalogger parsing as there are simply so many of them. Doing the "sample rate" check, above, does help, but it can still be very slow. However, if you know you have a limited variety of dataloggers, then you can manually delete subdirectories within the NRL datalogger directory. For example, if you know that you never operated any guralp dataloggers, ever, and you a really really positive about this and have triple checked, then by deleting the dataloggers/guralp subdirectory, the script will not have to read all of those RESP files and so run faster. This is especially helpful when testing on a small number of stations/channels where you know the types of hardware that might be there.
