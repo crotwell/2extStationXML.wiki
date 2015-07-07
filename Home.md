@@ -1,10 +1,23 @@
 This is a collection of python scripts for working with responses in stationXml and extendedStationXml.
 
+## Requirements #
+
 Need sisxmlparser2_0.py in same directory, available here:
 [http://maui.gps.caltech.edu/SIStrac/wiki/SIS/Code](http://maui.gps.caltech.edu/SIStrac/wiki/SIS/Code)
 
 Also need the NRL checked out in same directory and named nrl with:
 `svn checkout http://seiscode.iris.washington.edu/svn/nrl/trunk nrl`
+
+sta2extsta.py now validates the input station xml before even trying to convert it to prevent garbage in garbage out issues. To validate you need the SIS validator and xerces in the same directory. To get them:
+
+            wget http://mirror.cc.columbia.edu/pub/software/apache//xerces/j/binaries/Xerces-J-bin.2.11.0-xml-schema-1.1-beta.tar.gz
+            tar zxf Xerces-J-bin.2.11.0-xml-schema-1.1-beta.tar.gz
+            wget http://maui.gps.caltech.edu/SIStrac/raw-attachment/wiki/SIS/Code/validator.tar.gz
+            tar ztf validator.tar.gz
+
+If you want to run the validator manually:
+
+    java -cp validator:xerces-2_11_0-xml-schema-1.1-beta/xercesImpl.jar:xerces-2_11_0-xml-schema-1.1-beta/xml-apis.jar:xerces-2_11_0-xml-schema-1.1-beta/serializer.jar:xerces-2_11_0-xml-schema-1.1-beta/org.eclipse.wst.xml.xpath2.processor_1.1.0.jar:. ValidateStationXml -i <stationxmlfile>
 
 To speed the search for loggers up, a file with the final sample rate of each logger RESP file is
 read. This way only RESP files that match the sample rate of the channel need be checked. To generate `python checkNRL.py --samprate > logger_samp_rate.sort`.
