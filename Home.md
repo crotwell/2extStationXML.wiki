@@ -15,9 +15,9 @@ sta2extsta.py now validates the input station xml before even trying to convert 
             wget http://maui.gps.caltech.edu/SIStrac/raw-attachment/wiki/SIS/Code/validator.tar.gz
             tar ztf validator.tar.gz
 
-If you want to run the validator manually:
+If you want to run the validator manually use the validate.sh shell script.
 
-    java -cp validator:xerces-2_11_0-xml-schema-1.1-beta/xercesImpl.jar:xerces-2_11_0-xml-schema-1.1-beta/xml-apis.jar:xerces-2_11_0-xml-schema-1.1-beta/serializer.jar:xerces-2_11_0-xml-schema-1.1-beta/org.eclipse.wst.xml.xpath2.processor_1.1.0.jar:. ValidateStationXml -i <stationxmlfile>
+    validate.sh <stationxmlfile>
 
 To speed the search for loggers up, a file with the final sample rate of each logger RESP file is
 read. This way only RESP files that match the sample rate of the channel need be checked. To generate `python checkNRL.py --samprate > logger_samp_rate.sort`.
