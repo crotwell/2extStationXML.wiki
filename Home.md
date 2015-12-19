@@ -20,7 +20,7 @@ If you want to run the validator manually use the validate.sh shell script.
     validate.sh <stationxmlfile>
 
 To speed the search for loggers up, a file with the final sample rate of each logger RESP file is
-read. This way only RESP files that match the sample rate of the channel need be checked. To generate `python checkNRL.py --samprate > logger_samp_rate.sort`.
+read. This way only RESP files that match the sample rate of the channel need be checked. To generate `python checkNRL.py --samplerate --nrl <path to nrl>` which will put logger_samp_rate.sort inside the nrl directory. This needs to rerun after updating the nrl.
 
 to match sensors and loggers in stationXML with NRL (mainly for my own testing) do:
 `python checkNRL.py <stationxmlFile>`
