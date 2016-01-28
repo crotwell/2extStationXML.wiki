@@ -8,6 +8,9 @@ Need sisxmlparser2_0.py in same directory, available here:
 Also need the NRL checked out in same directory and named nrl with:
 `svn checkout http://seiscode.iris.washington.edu/svn/nrl/trunk nrl`
 
+On OSX and maybe others, the sisxmlparser needs the lxml python library. See install instructions here:
+[http://lxml.de/installation.html#installation](http://lxml.de/installation.html#installation)
+
 sta2extsta.py now validates the input station xml before even trying to convert it to prevent garbage in garbage out issues. To validate you need the SIS validator and xerces in the same directory. To get them:
 
             wget http://mirror.cc.columbia.edu/pub/software/apache//xerces/j/binaries/Xerces-J-bin.2.11.0-xml-schema-1.1-beta.tar.gz
