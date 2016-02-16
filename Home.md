@@ -18,6 +18,8 @@ sta2extsta.py now validates the input station xml before even trying to convert 
             wget http://maui.gps.caltech.edu/SIStrac/raw-attachment/wiki/SIS/Code/validator.tar.gz
             tar ztf validator.tar.gz
 
+## Things that might be helpful ##
+
 If you want to run the validator manually use the validate.sh shell script.
 
     validate.sh <stationxmlfile>
@@ -36,8 +38,11 @@ to compare responses from two channels to see what caused them to not be the sam
 `python compare2chans.py <stationxmlFile> <chanA> <chanB>` 
 where chanA is of the form output by uniqResponses like CO.BIRD.00.HHE_2012-09-20T14:00:00
 
+To get a list of channels in a stationxml file do:
+`python compare2chans.py <stationxmlFile> --list`
+
 ## And now the main thing... #
-to convert stationXML to extendedStationXML, replacing NRL responses with url-subResponse and all other responses by named responses using ResponseDictLink and deleting currently active epochs do:
+to convert stationXML to extendedStationXML, replacing NRL responses with url-subResponse and all other responses by named responses using ResponseDictLink and possibly deleting currently active epochs do:
 
     python sta2extsta.py -h
     
@@ -58,6 +63,16 @@ to convert stationXML to extendedStationXML, replacing NRL responses with url-su
       -o [OUTFILE], --outfile [OUTFILE]
 
 Because SIS currently does not overwrite preexisting named responses, and because it is nice to keep the number of them to a minimum, it is probably best to do one mega-run over all of your stations that do not have NRL responses. Currently the script names the named responses after the first channel it finds that contain those responses. Stations that only have NRL responses are fine to do on a piecemeal basis.
+
+Be aware that the NRL matching is more or less exact or nothing. In particular if everything is the same but the frequency
+for the stage gain has been changed to match the passband of the channel, for example because the NRL frequency is above the nyquist, will not match.
+
+To see why a given channel did not match, you can do:
+`python isnrl.py -s <stationxml> -c <channelid> --nrl NRLdir --sensordir kinemetrics`
+to compare the sensor to the responses in the kinemetrics NRL subdir, or
+`python isnrl.py -s <stationxml> -c <channelid> --nrl NRLdir --loggerdir quanterra`
+to compare the logger stages to the responses in the quanterra NRL subdir. A FAIL or MATCH line will
+be printed for each RESP file in the given subdir along with a reason in the case of failures.
 
 ### Speed #
 
