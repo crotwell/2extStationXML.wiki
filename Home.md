@@ -62,7 +62,7 @@ to convert stationXML to extendedStationXML, replacing NRL responses with url-su
       --delcurrent          remove channels that are currently operating. Only do this if you want to go back and manually via the web interface add hardware for current epochs.
       --onlychan ONLYCHAN   only channels with codes matching regular expression,
                             ie BH. for all broadband. Can also match locid like
-                            '00\.HH.'
+                            '00\.HH.' Empty loc ids for filtering as '--'
       -o [OUTFILE], --outfile [OUTFILE]
 
 Because SIS currently does not overwrite preexisting named responses, and because it is nice to keep the number of them to a minimum, it is probably best to do one mega-run over all of your stations that do not have NRL responses. Currently the script names the named responses after the first channel it finds that contain those responses. Stations that only have NRL responses are fine to do on a piecemeal basis.
