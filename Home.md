@@ -3,7 +3,7 @@ This is a collection of python scripts for working with responses in stationXml 
 ## Requirements #
 
 Need sisxmlparser2_0.py in same directory, available here:
-[http://maui.gps.caltech.edu/SIStrac/wiki/SIS/Code](http://maui.gps.caltech.edu/SIStrac/wiki/SIS/Code)
+[http://wiki.anss-sis.scsn.org/SIStrac/wiki/SIS/Code](http://wiki.anss-sis.scsn.org/SIStrac/wiki/SIS/Code)
 
 Also need the NRL checked out in same directory and named nrl with:
 `svn checkout http://seiscode.iris.washington.edu/svn/nrl/trunk nrl`
@@ -15,8 +15,18 @@ sta2extsta.py now validates the input station xml before even trying to convert 
 
             wget http://mirror.cc.columbia.edu/pub/software/apache//xerces/j/binaries/Xerces-J-bin.2.11.0-xml-schema-1.1-beta.tar.gz
             tar zxf Xerces-J-bin.2.11.0-xml-schema-1.1-beta.tar.gz
-            wget http://maui.gps.caltech.edu/SIStrac/raw-attachment/wiki/SIS/Code/validator.tar.gz
+            wget http://wiki.anss-sis.scsn.org/SIStrac/raw-attachment/wiki/SIS/Code/validator.tar.gz
             tar ztf validator.tar.gz
+
+You also need the schema file locally, which you can get with:
+
+            wget -O sis_extension_2.0.xsd https://anss-sis.scsn.org/xml/ext-stationxml/2.0/sis_extension.xsd
+
+or
+
+            wget -O sis_extension_2.1.xsd https://anss-sis.scsn.org/xml/ext-stationxml/2.1/sis_extension.xsd
+
+but the script will need to be changed for the 2.1 schema.
 
 ## Things that might be helpful ##
 
