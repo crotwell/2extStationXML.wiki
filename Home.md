@@ -30,12 +30,33 @@ but the script will need to be changed for the 2.1 schema.
 
 ## Things that might be helpful ##
 
+### Validation
+
 If you want to run the validator manually use the validate.sh shell script.
 
     validate.sh <stationxmlfile>
 
+### Units
+
+SIS has limitations on the units for import via extendedStationXML. The cleanUniNames.py script attempts to fix unit names to reflect this, or at least warn you about them. It can be run like:
+```
+python cleanUnitNames.py -s dummy.xml -o cleandummy.xml -v
+```
+and will output a summary of how many changes and what names were replaced
+```
+Clean unit names
+ok (90 changes)
+    M/S => m/s
+    COUNTS => counts
+    M/S**2 => m/s**2
+```
+
+### Sample rate index file
+
 To speed the search for loggers up, a file with the final sample rate of each logger RESP file is
 read. This way only RESP files that match the sample rate of the channel need be checked. To generate `python checkNRL.py --samplerate --nrl <path to nrl>` which will put logger_samp_rate.sort inside the nrl directory. This needs to rerun after updating the nrl.
+
+### Debugging/Playing Scripts
 
 to match sensors and loggers in stationXML with NRL (mainly for my own testing) do:
 `python checkNRL.py <stationxmlFile>`
@@ -50,6 +71,7 @@ where chanA is of the form output by uniqResponses like CO.BIRD.00.HHE_2012-09-2
 
 To get a list of channels in a stationxml file do:
 `python compare2chans.py <stationxmlFile> --list`
+
 
 ## And now the main thing... #
 to convert stationXML to extendedStationXML, replacing NRL responses with url-subResponse and all other responses by named responses using ResponseDictLink and possibly deleting currently active epochs do:
