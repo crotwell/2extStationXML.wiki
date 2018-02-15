@@ -2,6 +2,9 @@ This is a collection of python scripts for working with responses in stationXml 
 
 ## Requirements #
 
+Clone this repo with:
+`git clone https://github.com/crotwell/2extStationXML.git`
+
 Need sisxmlparser2_2.py in same directory, available here:
 [http://wiki.anss-sis.scsn.org/SIStrac/wiki/SIS/Code](http://wiki.anss-sis.scsn.org/SIStrac/wiki/SIS/Code)
 
