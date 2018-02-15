@@ -2,7 +2,7 @@ This is a collection of python scripts for working with responses in stationXml 
 
 ## Requirements #
 
-Need sisxmlparser2_0.py in same directory, available here:
+Need sisxmlparser2_2.py in same directory, available here:
 [http://wiki.anss-sis.scsn.org/SIStrac/wiki/SIS/Code](http://wiki.anss-sis.scsn.org/SIStrac/wiki/SIS/Code)
 
 Also need the NRL checked out in same directory and named nrl with:
@@ -20,7 +20,7 @@ sta2extsta.py now validates the input station xml before even trying to convert 
 
 You also need the schema file locally, which you can get with:
 
-            wget -O sis_extension_2.0.xsd https://anss-sis.scsn.org/xml/ext-stationxml/2.0/sis_extension.xsd
+            wget -O sis_extension_2.2.xsd https://anss-sis.scsn.org/xml/ext-stationxml/2.2/sis_extension.xsd
 
 or
 
