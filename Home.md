@@ -14,6 +14,9 @@ Also need the NRL checked out in same directory and named nrl with:
 On OSX and maybe others, the sisxmlparser needs the lxml python library. See install instructions here:
 [http://lxml.de/installation.html#installation](http://lxml.de/installation.html#installation)
 
+Might also need dateutil:
+`pip install python-dateutil`
+
 sta2extsta.py now validates the input station xml before even trying to convert it to prevent garbage in garbage out issues. To validate you need the SIS validator and xerces in the same directory. To get them:
 
             wget http://mirror.cc.columbia.edu/pub/software/apache//xerces/j/binaries/Xerces-J-bin.2.11.0-xml-schema-1.1-beta.tar.gz
@@ -62,7 +65,7 @@ read. This way only RESP files that match the sample rate of the channel need be
 ### Debugging/Playing Scripts
 
 to match sensors and loggers in stationXML with NRL (mainly for my own testing) do:
-`python checkNRL.py <stationxmlFile>`
+`python checkNRL.py --nrl <nrlDir> -s <stationxmlFile>`
 
 to find unique responses (mainly for my own testing) do:
 `python uniqResponses.py <stationxmlFile>`
@@ -77,7 +80,7 @@ To get a list of channels in a stationxml file do:
 
 
 ## And now the main thing... #
-to convert stationXML to extendedStationXML, replacing NRL responses with url-subResponse and all other responses by named responses using ResponseDictLink and possibly deleting currently active epochs do:
+to convert stationXML to extendedStationXML, replacing NRL responses with nrl-subResponse and all other responses by named responses using ResponseDictLink and possibly deleting currently active epochs do:
 
     python sta2extsta.py -h
     
@@ -99,6 +102,15 @@ to convert stationXML to extendedStationXML, replacing NRL responses with url-su
                             ie BH. for all broadband. Can also match locid like
                             '00\.HH.' Empty loc ids for filtering as '--'
       -o [OUTFILE], --outfile [OUTFILE]
+
+For example:
+
+    curl -o co_teeba.staxml 'http://service.iris.edu/fdsnws/station/1/query?net=CO&sta=TEEBA&level=response&format=xml&includecomments=true&nodata=404'
+    python cleanUnitNames.py -s co_teeba.staxml -o co_teeba_clean.staxml --verbose
+    python sta2extsta.py -s co_teeba_clean.staxml --nrl nrl --namespace SCSN-SC --operator SCSN-SC --delcurrent --onlychan HH. -o co_teeba.extstaxml
+    
+
+will output extended station xml for only channels like HHE, HHN, HHZ, HH1, HH2 from TEEBA, deleting the currently active epoch, using nrl responses where possible and outputing things in the SCSN-SC namespace and operator. 
 
 Because SIS currently does not overwrite preexisting named responses, and because it is nice to keep the number of them to a minimum, it is probably best to do one mega-run over all of your stations that do not have NRL responses. Currently the script names the named responses after the first channel it finds that contain those responses. Stations that only have NRL responses are fine to do on a piecemeal basis.
 
