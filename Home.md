@@ -2,6 +2,8 @@ This is a collection of python scripts for working with responses in stationXml 
 
 ## Requirements #
 
+Now using Python3.
+
 Clone this repo with:
 `git clone https://github.com/crotwell/2extStationXML.git`
 
@@ -15,7 +17,7 @@ On OSX and maybe others, the sisxmlparser needs the lxml python library. See ins
 [http://lxml.de/installation.html#installation](http://lxml.de/installation.html#installation)
 
 Might also need dateutil:
-`pip install python-dateutil`
+`pip3 install python-dateutil`
 
 sta2extsta.py now validates the input station xml before even trying to convert it to prevent garbage in garbage out issues. To validate you need the SIS validator and xerces in the same directory. To get them:
 
@@ -46,7 +48,7 @@ If you want to run the validator manually use the validate.sh shell script.
 
 SIS has limitations on the units for import via extendedStationXML. The cleanUniNames.py script attempts to fix unit names to reflect this, or at least warn you about them. It can be run like:
 ```
-python cleanUnitNames.py -s dummy.xml -o cleandummy.xml -v
+python3 cleanUnitNames.py -s dummy.xml -o cleandummy.xml -v
 ```
 and will output a summary of how many changes and what names were replaced
 ```
@@ -60,29 +62,31 @@ ok (90 changes)
 ### Sample rate index file
 
 To speed the search for loggers up, a file with the final sample rate of each logger RESP file is
-read. This way only RESP files that match the sample rate of the channel need be checked. To generate `python checkNRL.py --samplerate --nrl <path to nrl>` which will put logger_samp_rate.sort inside the nrl directory. This needs to rerun after updating the nrl.
+read. This way only RESP files that match the sample rate of the channel need be checked. To generate `python3 checkNRL.py --samplerate --nrl <path to nrl>` which will put logger_samp_rate.sort inside the nrl directory. This needs to rerun after updating the nrl.
 
 ### Debugging/Playing Scripts
 
+Generally you will not run these, but can be useful for dubugging.
+
 to match sensors and loggers in stationXML with NRL (mainly for my own testing) do:
-`python checkNRL.py --nrl <nrlDir> -s <stationxmlFile>`
+`python3 checkNRL.py --nrl <nrlDir> -s <stationxmlFile>`
 
 to find unique responses (mainly for my own testing) do:
-`python uniqResponses.py <stationxmlFile>`
+`python3 uniqResponses.py <stationxmlFile>`
 output will be list of channels where all channels on a line are more or less identical.
 
 to compare responses from two channels to see what caused them to not be the same do:
-`python compare2chans.py <stationxmlFile> <chanA> <chanB>` 
+`python3 compare2chans.py <stationxmlFile> <chanA> <chanB>` 
 where chanA is of the form output by uniqResponses like CO.BIRD.00.HHE_2012-09-20T14:00:00
 
 To get a list of channels in a stationxml file do:
-`python compare2chans.py <stationxmlFile> --list`
+`python3 compare2chans.py <stationxmlFile> --list`
 
 
 ## And now the main thing... #
 to convert stationXML to extendedStationXML, replacing NRL responses with nrl-subResponse and all other responses by named responses using ResponseDictLink and possibly deleting currently active epochs do:
 
-    python sta2extsta.py -h
+    python3 sta2extsta.py -h
     
     usage: sta2extsta.py [-h] -s STATIONXML [--nrl NRL] [--namespace NAMESPACE]
                          [--operator OPERATOR] [--delcurrent] [-o [OUTFILE]]
@@ -106,21 +110,21 @@ to convert stationXML to extendedStationXML, replacing NRL responses with nrl-su
 For example:
 
     curl -o co_teeba.staxml 'http://service.iris.edu/fdsnws/station/1/query?net=CO&sta=TEEBA&level=response&format=xml&includecomments=true&nodata=404'
-    python cleanUnitNames.py -s co_teeba.staxml -o co_teeba_clean.staxml --verbose
-    python sta2extsta.py -s co_teeba_clean.staxml --nrl nrl --namespace SCSN-SC --operator SCSN-SC --delcurrent --onlychan HH. -o co_teeba.extstaxml
+    python3 cleanUnitNames.py -s co_teeba.staxml -o co_teeba_clean.staxml --verbose
+    python3 sta2extsta.py -s co_teeba_clean.staxml --nrl nrl --namespace SCSN-SC --operator SCSN-SC --delcurrent --onlychan HH. -o co_teeba.extstaxml
     
 
 will output extended station xml for only channels like HHE, HHN, HHZ, HH1, HH2 from TEEBA, deleting the currently active epoch, using nrl responses where possible and outputing things in the SCSN-SC namespace and operator. 
 
 Because SIS currently does not overwrite preexisting named responses, and because it is nice to keep the number of them to a minimum, it is probably best to do one mega-run over all of your stations that do not have NRL responses. Currently the script names the named responses after the first channel it finds that contain those responses. Stations that only have NRL responses are fine to do on a piecemeal basis.
 
-Be aware that the NRL matching is more or less exact or nothing. In particular if everything is the same but the frequency
-for the stage gain has been changed to match the passband of the channel, for example because the NRL frequency is above the nyquist, will not match.
+Be aware that the NRL matching is more or less exact or nothing. We assume it is better to not match something in the NRL than to match something that is not right. In particular if everything is the same but the frequency
+for the stage gain has been changed to match the passband of the channel, for example because the NRL frequency is above the nyquist, it will not match.
 
 To see why a given channel did not match, you can do:
-`python isnrl.py -s <stationxml> -c <channelid> --nrl NRLdir --sensordir kinemetrics`
+`python3 isnrl.py -s <stationxml> -c <channelid> --nrl NRLdir --sensordir kinemetrics`
 to compare the sensor to the responses in the kinemetrics NRL subdir, or
-`python isnrl.py -s <stationxml> -c <channelid> --nrl NRLdir --loggerdir quanterra`
+`python3 isnrl.py -s <stationxml> -c <channelid> --nrl NRLdir --loggerdir quanterra`
 to compare the logger stages to the responses in the quanterra NRL subdir. A FAIL or MATCH line will
 be printed for each RESP file in the given subdir along with a reason in the case of failures.
 
