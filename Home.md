@@ -9,6 +9,7 @@ Clone this repo with:
 
 Need sisxmlparser2_2.py in same directory, available here:
 [http://wiki.anss-sis.scsn.org/SIStrac/wiki/SIS/Code](http://wiki.anss-sis.scsn.org/SIStrac/wiki/SIS/Code)
+**But** because this is still python2, we have temporarily included a python3 version of this file as `sisxmlparser2_2_py3.py` until the original is updated to python3.
 
 Also need the NRL checked out in same directory and named nrl with:
 `svn checkout http://seiscode.iris.washington.edu/svn/nrl/trunk nrl`
