@@ -12,9 +12,9 @@ Clone this repo with:
 
     git clone https://github.com/crotwell/2extStationXML.git
 
-Need sisxmlparser2_2.py in same directory, available here:
+Need sisxmlparser3_0.py in same directory, available here:
 [http://wiki.anss-sis.scsn.org/SIStrac/wiki/SIS/Code](http://wiki.anss-sis.scsn.org/SIStrac/wiki/SIS/Code)
-**But** because this is still python2, we have temporarily included a python3 version of this file as `sisxmlparser2_2_py3.py` until the original is updated to python3.
+or from [Github](https://raw.githubusercontent.com/anss-sis/extstationxml/master/sisxmlparser3_0.py).
 
 Also need the NRL checked out in same directory and named nrl with:
 
@@ -33,15 +33,11 @@ sta2extsta.py now validates the input station xml before even trying to convert 
     wget http://wiki.anss-sis.scsn.org/SIStrac/raw-attachment/wiki/SIS/Code/validator.tar.gz
     tar zxf validator.tar.gz
 
-You also need the schema file locally, which you can get with:
+You also need the sis 3.0 schema file locally, which you can get with:
 
-    wget -O sis_extension_2.2.xsd https://anss-sis.scsn.org/xml/ext-stationxml/2.2/sis_extension.xsd
-
-or
-
-    wget -O sis_extension_2.1.xsd https://anss-sis.scsn.org/xml/ext-stationxml/2.1/sis_extension.xsd
-
-but the script will need to be changed for the 2.1 schema.
+    wget -O sis_extension_3.0.xsd https://raw.githubusercontent.com/anss-sis/extstationxml/master/sis_extension.xsd
+or by cloning the sis git repo here:
+    https://github.com/anss-sis/extstationxml
 
 ## Things that might be helpful ##
 
