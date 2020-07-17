@@ -43,9 +43,16 @@ or by cloning the sis git repo here:
 
 ### Validation
 
-If you want to run the validator manually use the validate.sh shell script.
+If you want to run the validator manually use the validate.sh shell script. This ensures that the xml matches the xschema definition of stationxml.
 
     validate.sh <stationxmlfile>
+
+You may then want to run the IRIS StationXML Validator. Unlike the previous one, that validates the structure of the file, the IRIS StationXML Validator has rules that try to find places where the data doesn't make sense seismologically. These are things that are
+too complex to capture with the xschema file that is mainly about the file organization. You can get it from [GitHub](https://github.com/iris-edu/StationXML-Validator/releases) and run it like:
+
+    java -jar stationxml-validator-1.7.1.jar --input <stationxmlFile>
+
+You should probably fix any errors from the validators before attempting the conversion from stationXML to extendedStationXML.
 
 ### Units
 
