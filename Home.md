@@ -28,7 +28,7 @@ Might also need dateutil:
 
 sta2extsta.py now validates the input station xml before even trying to convert it to prevent garbage in garbage out issues. To validate you need the SIS validator and xerces in the same directory. To get them:
 
-    wget http://mirror.cc.columbia.edu/pub/software/apache//xerces/j/binaries/Xerces-J-bin.2.12.1-xml-schema-1.1.tar.gz
+    wget http://ftp.wayne.edu/apache/xerces/j/binaries/Xerces-J-bin.2.12.1-xml-schema-1.1.tar.gz
     tar zxf Xerces-J-bin.2.12.1-xml-schema-1.1.tar.gz
     wget http://wiki.anss-sis.scsn.org/SIStrac/raw-attachment/wiki/SIS/Code/validator.tar.gz
     tar zxf validator.tar.gz
